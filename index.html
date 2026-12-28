@@ -124,7 +124,7 @@ body[data-etat="chute"] #barre { visibility: hidden; }
 #visite.gauche { flex-direction: row-reverse; }
 #visite .tete { position: absolute; z-index: -1; left: 20px; bottom: calc(100% - 4px); width: 124px; overflow: hidden; }
 #visite.gauche .tete { left: auto; right: 20px; }
-.tete svg, #karim svg { display: block; width: 100%; }
+.tete svg, #simon svg { display: block; width: 100%; }
 #visite p { line-height: 1.3; } #visite b { display: block; font-size: 15px; } #visite span { font-size: 20px; }
 #visite button { flex: none; min-height: 56px; padding: 0 22px; border-radius: 28px; background: var(--creme); color: var(--encre); font-weight: 700; }
 
@@ -145,8 +145,8 @@ body[data-etat="chute"] #barre { visibility: hidden; }
 #dixheures .bulle::after { content: ""; position: absolute; right: -20px; bottom: 26px; border: 14px solid transparent; border-left: 26px solid var(--creme); border-right: 0; rotate: 18deg; }
 .reponses { display: flex; flex-wrap: wrap; gap: 12px; }
 .reponses .contour { background: var(--fond); color: var(--creme); box-shadow: inset 0 0 0 3px var(--creme); }
-#karim { position: absolute; right: 9vw; bottom: calc(var(--bureau) - 4px); width: min(44vh, 32vw); clip-path: inset(-60% -30% 0); visibility: hidden; }
-#karim svg, #attend svg { overflow: visible; }
+#simon { position: absolute; right: 9vw; bottom: calc(var(--bureau) - 4px); width: min(44vh, 32vw); clip-path: inset(-60% -30% 0); visibility: hidden; }
+#simon svg, #attend svg { overflow: visible; }
 #attend { position: absolute; right: 8vw; bottom: 0; width: min(62vh, 38vw); clip-path: inset(-60% -30% 0); }
 .bulle b { display: block; font-size: max(15px, 0.6em); color: var(--bleu); }
 #dixheures h2 { font: 900 clamp(46px, 9vw, 110px)/0.95 var(--titre); letter-spacing: -0.035em; margin-bottom: 12px; }
@@ -196,7 +196,7 @@ body[data-etat="chute"] #barre { visibility: hidden; }
   background: repeating-linear-gradient(transparent 0 20px, var(--bleu) 20px 23px) 50% 60% / 72% 62% no-repeat var(--creme); }
 
 @media (max-aspect-ratio: 6/5) {
-  #karim { right: 6vw; width: min(33vh, 62vw); }
+  #simon { right: 6vw; width: min(33vh, 62vw); }
   #attend { right: 5vw; width: min(30vh, 58vw); }
   #entracte { justify-content: flex-start; padding-top: 13vh; }
   #dixheures .bulle { margin-bottom: 34px; }
@@ -243,9 +243,9 @@ body[data-etat="chute"] #barre { visibility: hidden; }
   #titre { font-size: 54px; } #accueil p { margin-bottom: 12px; }
   #feuille { bottom: 14px; } #consigne { bottom: 4px; }
 }
-/* Petits téléphones : Karim laisse la place au bouton. */
+/* Petits téléphones : Simon laisse la place au bouton. */
 @media (max-aspect-ratio: 6/5) and (max-height: 720px) {
-  #karim { width: 26vh; }
+  #simon { width: 26vh; }
   #dixheures .bulle { margin-bottom: 28px; }
 }
 @media (max-width: 640px) {
@@ -308,8 +308,8 @@ body[data-etat="chute"] #barre { visibility: hidden; }
 
   <section id="dixheures" class="ecran" hidden>
     <div id="parti"><h2 tabindex="-1">Tout est parti.</h2><p></p></div>
-    <div id="echange" hidden><p class="bulle" role="status"><b>Karim, de l'atelier</b><span></span></p><div class="reponses"></div></div>
-    <div id="karim" aria-hidden="true"></div>
+    <div id="echange" hidden><p class="bulle" role="status"><b>Simon, de l'atelier</b><span></span></p><div class="reponses"></div></div>
+    <div id="simon" aria-hidden="true"></div>
   </section>
 
   <section id="bilan" class="ecran" hidden></section>
@@ -420,14 +420,14 @@ const DOSSIERS = [
 
 // Ceux qui passent une tête pendant la première manche.
 const INTERRUPTIONS = [
-  { a: 8, tete: "karim", qui: "Karim, de l'atelier", quoi: "Vous avez deux minutes ?", bouton: "Plus tard" },
+  { a: 8, tete: "simon", qui: "Simon, de l'atelier", quoi: "Vous avez deux minutes ?", bouton: "Plus tard" },
   { a: 17, tete: "telephone", qui: "Un client", quoi: "C'est à propos de mon mail de ce matin.", bouton: "Je rappelle" },
   { a: 25, tete: "ines", qui: "Inès, de l'accueil", quoi: "L'imprimante ne marche plus.", bouton: "J'arrive" },
-  { a: 32, tete: "karim", qui: "Karim, encore", quoi: "Toujours pas deux minutes ?", bouton: "Demain" },
+  { a: 32, tete: "simon", qui: "Simon, encore", quoi: "Toujours pas deux minutes ?", bouton: "Demain" },
 ];
 
-// Deuxième manche : le travail est fini, Karim revient, et cette fois on peut l'écouter.
-const KARIM = {
+// Deuxième manche : le travail est fini, Simon revient, et cette fois on peut l'écouter.
+const SIMON = {
   demande: "Vous avez deux minutes ?",
   oui: "Oui, entre",
   non: "Plus tard",
@@ -544,7 +544,7 @@ function phraseSeul(faits, total, passee = false) {
   if (faits === 0) return `Aucun dossier traité sur ${total}. Il reste demain. Demain, c'est mardi, et il y en aura d'autres.`;
   if (reste === 0) return `Les ${total} dossiers sont faits. Vous n'avez rien fait d'autre de la journée.`;
   const f = faits === 1 ? "1 dossier traité" : `${faits} dossiers traités`;
-  const r = reste === 1 ? "Le dernier attendra demain, et Karim aussi." : `Les ${reste} autres attendront demain, et Karim aussi.`;
+  const r = reste === 1 ? "Le dernier attendra demain, et Simon aussi." : `Les ${reste} autres attendront demain, et Simon aussi.`;
   return `${f} sur ${total}. ${r}`;
 }
 
@@ -625,23 +625,23 @@ const TETE = "36 22 176 152", BUSTE = "0 22 240 278";
 const visage = `<path d="M68 122C68 82 92 66 120 66s52 16 52 56c0 44-24 74-52 74s-52-30-52-74Z" fill="${C}" stroke="${E}" stroke-width="4.5"/>`;
 const yeux = `<g class="yeux" fill="${E}"><circle cx="101" cy="126" r="5"/><circle cx="141" cy="126" r="5"/></g>`;
 
-const cheveuxKarim = "M64 126C52 104 56 78 74 72C74 52 98 42 110 50C122 38 148 40 154 54C174 54 188 78 176 126C172 108 164 98 152 96C140 102 128 92 118 96C106 102 96 92 88 98C76 100 70 110 64 126Z";
-const barbeKarim = "M67 134C68 182 94 206 120 206S172 182 173 134C166 156 158 164 146 163C136 156 104 156 94 163C82 164 74 156 67 134Z";
-const corpsKarim = "M14 304C14 244 52 224 98 214L120 232L142 214C188 224 226 244 226 304Z";
+const cheveuxSimon = "M64 126C52 104 56 78 74 72C74 52 98 42 110 50C122 38 148 40 154 54C174 54 188 78 176 126C172 108 164 98 152 96C140 102 128 92 118 96C106 102 96 92 88 98C76 100 70 110 64 126Z";
+const barbeSimon = "M67 134C68 182 94 206 120 206S172 182 173 134C166 156 158 164 146 163C136 156 104 156 94 163C82 164 74 156 67 134Z";
+const corpsSimon = "M14 304C14 244 52 224 98 214L120 232L142 214C188 224 226 244 226 304Z";
 
 // humeur : "demande" (sourcils levés, petite bouche), "attend" (sourcils tombants, regard de côté) ou "content" (grand sourire)
-function karim(humeur = "demande", vue = "buste") {
+function simon(humeur = "demande", vue = "buste") {
   const bouche = humeur === "content"
     ? `<path d="M100 168Q120 190 140 168Z" fill="${C}" stroke="${C}" stroke-width="4"/>`
     : `<path d="M110 176Q120 171 130 176" stroke="${C}" stroke-width="5"/>`;
   const sourcils = humeur === "attend" ? "M89 112Q99 108 110 101M132 101Q143 108 153 112" : humeur === "content" ? "M90 112Q101 104 111 111M131 111Q141 104 152 112" : "M91 107Q102 98 111 108M131 108Q140 98 151 107";
   return cadre(vue === "tete" ? TETE : BUSTE, `
-    <g stroke="${C}" stroke-width="13"><path d="${cheveuxKarim}"/><path d="${barbeKarim}"/><path d="${corpsKarim}"/><path d="M171 97L216 74"/></g>
-    <path d="${corpsKarim}" fill="${E}"/>
+    <g stroke="${C}" stroke-width="13"><path d="${cheveuxSimon}"/><path d="${barbeSimon}"/><path d="${corpsSimon}"/><path d="M171 97L216 74"/></g>
+    <path d="${corpsSimon}" fill="${E}"/>
     <path d="M72 226L82 304M168 226L158 304M80 268H160" stroke="${C}" stroke-width="4.5"/>
     <path d="M100 196V216L120 236L140 216V196Z" fill="${C}" stroke="${E}" stroke-width="4.5"/>
     ${visage}
-    <path d="${barbeKarim}" fill="${E}"/><path d="${cheveuxKarim}" fill="${E}"/>
+    <path d="${barbeSimon}" fill="${E}"/><path d="${cheveuxSimon}" fill="${E}"/>
     <circle cx="174" cy="130" r="11" fill="${C}" stroke="${E}" stroke-width="4.5"/>
     <path d="M158 104L208 78L215 71L205 71L154 96Z" fill="${C}" stroke="${E}" stroke-width="4"/>
     ${humeur === "attend" ? `<g transform="translate(-5 2)">${yeux}</g>` : yeux}<path d="${sourcils}" stroke="${E}" stroke-width="5"/>
@@ -868,7 +868,7 @@ const son = creerSon();
 const scene = creerScene({ son, calme });
 const TOTAL = DOSSIERS.length;
 
-let etat = "accueil", m1 = null, m2 = null, faitsSeul = 0, passee = false, karimEcoute = false;
+let etat = "accueil", m1 = null, m2 = null, faitsSeul = 0, passee = false, simonEcoute = false;
 
 // Espaces insécables : « 2 880 € », « 10 h 05 » et « ? » ne se retrouvent jamais seuls à la ligne.
 const typo = (s) => s.replace(/(\d) (?=\d{3}(\D|$))/g, "$1\u00a0").replace(/ (?=[€?!:;])/g, "\u00a0").replace(/(\d) (?=h\b)/g, "$1\u00a0").replace(/(\bh) (?=\d\d\b)/g, "$1\u00a0");
@@ -987,7 +987,7 @@ function ouvrirVisite(v) {
   const b = $("visite");
   b.querySelector("b").textContent = v.qui; b.querySelector("span").textContent = typo(v.quoi); b.querySelector("button").textContent = v.bouton;
   const tete = b.querySelector(".tete");
-  tete.replaceChildren(dessin({ karim: () => karim("demande", "tete"), ines, telephone }[v.tete]()));
+  tete.replaceChildren(dessin({ simon: () => simon("demande", "tete"), ines, telephone }[v.tete]()));
   b.classList.toggle("gauche", prochaineVisite % 2 === 0);
   b.hidden = false;
   v.tete === "telephone" ? son.sonnette() : son.toc();
@@ -1028,7 +1028,7 @@ function finirManche1() {
   $("visite").hidden = true; $("consigne").hidden = true;
   etat = "chute"; document.body.dataset.etat = "chute"; $("passer").hidden = true; $("compteur").textContent = "";
   heure(1140); scene.ciel(1);
-  $("attend").replaceChildren(...(passee ? [] : [dessin(karim("attend"))])); // celui qu'on a repoussé toute la journée
+  $("attend").replaceChildren(...(passee ? [] : [dessin(simon("attend"))])); // celui qu'on a repoussé toute la journée
   $("constat").textContent = typo(phraseSeul(faitsSeul, TOTAL, passee));
   if (!calme) gsap.to("#feuille", { y: innerHeight, rotation: 20, duration: 0.7, ease: "power2.in", delay: 0.2 });
   scene.ecrouler(() => {
@@ -1142,8 +1142,8 @@ function finirManche2() {
   gsap.ticker.remove(tourManche2);
   heure(m2.minutes);
   $("parti").querySelector("p").textContent = typo(phraseAvec(m2.minutes, TOTAL));
-  $("parti").hidden = false; $("echange").hidden = true; karimEcoute = false;
-  gsap.set("#parti, #parti > *, #echange, #karim", { clearProps: "all" });
+  $("parti").hidden = false; $("echange").hidden = true; simonEcoute = false;
+  gsap.set("#parti, #parti > *, #echange, #simon", { clearProps: "all" });
   aller("dixheures"); placerTitre(true, false);
   // Le soleil laisse la place au texte.
   const p = jour(m2.minutes), s = { p };
@@ -1151,14 +1151,14 @@ function finirManche2() {
   else gsap.to(s, { p: ecarter(p), duration: 0.9, ease: "power2.inOut", onUpdate: () => { if (etat === "dixheures") scene.ciel(p, s.p); } });
   if (!calme) gsap.from("#parti > *", { y: 30, autoAlpha: 0, duration: 0.55, stagger: 0.12, delay: 0.7, ease: "power3.out" });
   $("parti").querySelector("h2").focus({ preventScroll: true });
-  gsap.delayedCall(calme ? 1.6 : 3.1, karimRevient);
+  gsap.delayedCall(calme ? 1.6 : 3.1, simonRevient);
 }
 
-function karimRevient() {
+function simonRevient() {
   if (etat !== "dixheures") return;
   son.toc(); scene.toutPart();
-  const k = $("karim");
-  k.replaceChildren(dessin(karim("demande")));
+  const k = $("simon");
+  k.replaceChildren(dessin(simon("demande")));
   gsap.set(k, { autoAlpha: 1 });
   // Le soleil vient se placer derrière lui (sauf s'il est déjà couché).
   if (m2.minutes < 1020) {
@@ -1166,9 +1166,9 @@ function karimRevient() {
     gsap.to("#soleil", { x: b.left + b.width / 2 - s / 2, y: b.top + b.height * 0.34 - s / 2, scale: b.width * 0.98 / s, duration: calme ? 0 : 0.9, ease: "power2.inOut" });
   }
   if (!calme) gsap.fromTo(k.firstChild, { yPercent: 102 }, { yPercent: 0, duration: 0.55, delay: 0.35, ease: "back.out(1.3)" });
-  gsap.delayedCall(calme ? 0 : 0.6, () => dire(KARIM.demande, [
-    [KARIM.oui, () => { karimEcoute = true; repondre("content", KARIM.idee); }],
-    [KARIM.non, () => repondre("demande", KARIM.parti)],
+  gsap.delayedCall(calme ? 0 : 0.6, () => dire(SIMON.demande, [
+    [SIMON.oui, () => { simonEcoute = true; repondre("content", SIMON.idee); }],
+    [SIMON.non, () => repondre("demande", SIMON.parti)],
   ]));
 }
 
@@ -1182,13 +1182,13 @@ function dire(texte, choix) {
 }
 
 function repondre(humeur, texte) {
-  $("karim").replaceChildren(dessin(karim(humeur)));
+  $("simon").replaceChildren(dessin(simon(humeur)));
   if (humeur === "content") {
     son.trouve(); heure(m2.minutes + 2); // les deux minutes promises
-    if (!calme) gsap.fromTo("#karim svg", { y: 0 }, { y: -12, duration: 0.16, yoyo: true, repeat: 3, ease: "sine.out" });
+    if (!calme) gsap.fromTo("#simon svg", { y: 0 }, { y: -12, duration: 0.16, yoyo: true, repeat: 3, ease: "sine.out" });
   } else {
     son.pose(0.7);
-    if (!calme) gsap.to("#karim svg", { yPercent: 102, duration: 0.45, delay: 1.1, ease: "power2.in" });
+    if (!calme) gsap.to("#simon svg", { yPercent: 102, duration: 0.45, delay: 1.1, ease: "power2.in" });
   }
   dire(texte, [["Voir le bilan", voirBilan]]);
 }
@@ -1215,7 +1215,7 @@ function dessinSoir(reste) {
 function dessinAvec(nuit, ecoute) {
   const fond = nuit ? "#0B0D12" : "#2349FF";
   const a = Array.from({ length: TOTAL }, (_, k) => { const g = Math.ceil(k / 2), x = 336 - g * (k % 2 ? 40 : 5), y = 34 + g * (k % 2 ? 5 : 40); return `<g transform="translate(${x} ${y}) scale(.78)"><path d="M2 15 46 2 31 39 22 25Z" fill="#FAF6EA" stroke="${fond}" stroke-width="2"/><path d="M22 25 46 2" stroke="${fond}" stroke-width="2"/></g>`; }).join("");
-  return `<svg viewBox="0 0 400 420" aria-hidden="true">${nuit ? '<g fill="none" stroke="#FAF6EA" stroke-width="4"><circle cx="86" cy="150" r="42"/><circle cx="72" cy="138" r="9"/><circle cx="99" cy="162" r="11"/></g>' : '<circle cx="86" cy="232" r="46" fill="#FAF6EA"/>'}${maisons(372).replace('fill="none"', `fill="${fond}"`)}${a}${ecoute ? karim("content").replace("<svg ", '<svg overflow="visible" x="196" y="190" width="146" height="183" preserveAspectRatio="xMidYMax meet" ') + `<path d="M180 372H362V390H180Z" fill="${fond}"/><path d="M180 372H362" stroke="#FAF6EA" stroke-width="6"/>` : ""}</svg>`;
+  return `<svg viewBox="0 0 400 420" aria-hidden="true">${nuit ? '<g fill="none" stroke="#FAF6EA" stroke-width="4"><circle cx="86" cy="150" r="42"/><circle cx="72" cy="138" r="9"/><circle cx="99" cy="162" r="11"/></g>' : '<circle cx="86" cy="232" r="46" fill="#FAF6EA"/>'}${maisons(372).replace('fill="none"', `fill="${fond}"`)}${a}${ecoute ? simon("content").replace("<svg ", '<svg overflow="visible" x="196" y="190" width="146" height="183" preserveAspectRatio="xMidYMax meet" ') + `<path d="M180 372H362V390H180Z" fill="${fond}"/><path d="M180 372H362" stroke="#FAF6EA" stroke-width="6"/>` : ""}</svg>`;
 }
 const dessin = (html) => { const t = document.createElement("template"); t.innerHTML = html; return t.content.firstChild; };
 
@@ -1228,9 +1228,9 @@ function afficherBilan() {
     etapes.replaceChildren(...b.etapes.map((t) => el("li", {}, el("span", {}, t))));
     if (anime) { son.tampon(); if (!calme) gsap.from(etapes.children, { y: 16, autoAlpha: 0, duration: 0.35, stagger: 0.1, ease: "power2.out" }); }
   }
-  const seul = passee ? "Les dix dossiers sont restés sur le bureau." : `${n} ${n > 1 ? "dossiers" : "dossier"} sur ${TOTAL}. Karim attend toujours.`;
-  const avec = `${TOTAL} dossiers sur ${TOTAL}. ${karimEcoute ? "Karim a eu ses deux minutes." : "Karim repassera."}`;
-  const nuit = m2.minutes >= 1020, dessins = [dessinSoir(TOTAL - n), dessinAvec(nuit, karimEcoute)];
+  const seul = passee ? "Les dix dossiers sont restés sur le bureau." : `${n} ${n > 1 ? "dossiers" : "dossier"} sur ${TOTAL}. Simon attend toujours.`;
+  const avec = `${TOTAL} dossiers sur ${TOTAL}. ${simonEcoute ? "Simon a eu ses deux minutes." : "Simon repassera."}`;
+  const nuit = m2.minutes >= 1020, dessins = [dessinSoir(TOTAL - n), dessinAvec(nuit, simonEcoute)];
   const lecon = m2.laissee
     ? el("p", { class: "lecon" }, el("b", {}, "L'agent s'est trompé une fois, et le devis est parti."), " La Librairie Aubry a reçu 24 800 € au lieu de 2 480 €. Un agent va vite, y compris quand il se trompe. C'est pour cela qu'AXEM forme votre équipe avant d'automatiser.")
     : el("p", { class: "lecon" }, el("b", {}, "L'agent s'est trompé une fois, et vous l'avez vu."), " Le devis de la Librairie Aubry avait un zéro de trop. Un agent prépare, quelqu'un relit. C'est pour cela qu'AXEM forme votre équipe avant d'automatiser.");
@@ -1302,7 +1302,7 @@ function rejouer() {
   m1 = null; m2 = null; faitsSeul = 0; passee = false; affichePrete = null;
   gsap.killTweensOf("#soleil"); scene.viderAvions(); scene.viderPiles(); heure(480); scene.ciel(0);
   placerTitre(false, false);
-  gsap.set("#entracte, #entracte > *, #parti, #parti > *, #echange, #karim", { clearProps: "all" });
+  gsap.set("#entracte, #entracte > *, #parti, #parti > *, #echange, #simon", { clearProps: "all" });
   aller("accueil");
   $("commencer").focus({ preventScroll: true });
 }
@@ -1368,7 +1368,7 @@ Promise.race([document.fonts?.ready, new Promise((ok) => setTimeout(ok, 1200))])
 });
 
 // Lecture seule, pour les tests automatiques.
-if (location.hash === "#test") window.etatDuJeu = () => ({ etat, minutes: m2?.minutes ?? null, horloge: $("horloge").textContent, faits: m1?.faits ?? 0, frappes: m1?.frappes ?? 0, t: m1?.t ?? 0, visite: !!visite, dossier: m2?.dossier?.id ?? null, i: m2?.i ?? 0, occupe, karim: karimEcoute, laissee: m2?.laissee ?? null, corrige: m2?.corrige ?? null });
+if (location.hash === "#test") window.etatDuJeu = () => ({ etat, minutes: m2?.minutes ?? null, horloge: $("horloge").textContent, faits: m1?.faits ?? 0, frappes: m1?.frappes ?? 0, t: m1?.t ?? 0, visite: !!visite, dossier: m2?.dossier?.id ?? null, i: m2?.i ?? 0, occupe, simon: simonEcoute, laissee: m2?.laissee ?? null, corrige: m2?.corrige ?? null });
 
 })();</script>
 </body>
