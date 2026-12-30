@@ -1,6 +1,6 @@
 # Lundi, 8 h
 
-Dix dossiers, une journée. Un petit jeu à faire seul, puis avec un agent.
+Sept dossiers, une journée. Un petit jeu à faire seul, puis avec un agent.
 
 **Jouer : https://y-chouaib.github.io/lundi-8h/**
 
